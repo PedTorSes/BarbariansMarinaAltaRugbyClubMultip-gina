@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Oficial - Barbarians RC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { azul: '#003366', amarillo: '#FFD700' },
+                    animation: { 'fade-in': 'fadeIn 0.8s ease-out forwards' }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { opacity: 0; animation: fadeIn 0.8s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-900">
+
+    <nav class="bg-azul text-white sticky top-0 z-50 shadow-lg h-20">
+        <div class="container mx-auto px-6 py-2 h-full flex justify-between items-center relative">
+            <a href="index.html" class="flex items-center group">
+                <div class="absolute top w-[120px] h-[120px] flex items-center justify-center">
+                    <img src="IMAGES/LOGO_BARBARIANS.png" alt="Logo BRC" class="max-w-full max-h-full object-contain">
+                </div>
+                <span class="text-xl font-black tracking-tighter ml-24 uppercase italic">Barbarians <span class="text-amarillo">RC</span></span>
+            </a>
+            <div class="hidden md:flex space-x-8 font-bold uppercase text-sm">
+                <a href="index.html" class="hover:text-amarillo transition-colors">Inicio</a>
+                <a href="inscripcion.html" class="hover:text-amarillo transition-colors">Inscripción</a>
+                <a href="tienda.html" class="text-amarillo border-b-2 border-amarillo">Tienda</a>
+                <a href="index.html#contacto" class="hover:text-amarillo transition-colors">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-12 bg-white border-b">
+        <div class="container mx-auto px-6 text-center animate-fade-in">
+            <h1 class="text-5xl font-black italic uppercase text-azul leading-none">Tienda <span class="text-amarillo">Oficial</span></h1>
+            <p class="text-gray-400 mt-4 font-bold uppercase tracking-[0.3em] text-xs">Equipación Marina Alta 2026</p>
+        </div>
+    </section>
+
+    <section class="py-16 container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            
+            <div class="product-card bg-white p-6 rounded-3xl shadow-xl border-t-4 border-azul">
+                <div class="h-52 bg-gray-50 rounded-2xl mb-4 flex items-center justify-center p-4">
+                    <img src="IMAGES/CAMISETA_JUEGO.png" class="max-h-full object-contain">
+                </div>
+                <h3 class="prod-nombre font-black uppercase text-azul text-xl italic mb-1">Camiseta de Juego</h3>
+                <p class="prod-precio text-gray-400 font-bold mb-4" data-valor="45">45,00 €</p>
+                
+                <div class="space-y-3">
+                    <div>
+                        <label class="text-[10px] font-black uppercase text-gray-400 ml-1">Talla:</label>
+                        <select class="prod-talla w-full p-3 bg-gray-100 border-none rounded-xl font-bold text-sm outline-none focus:ring-2 focus:ring-azul">
+                            <option value="S">S (Adulto)</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-black uppercase text-gray-400 ml-1">Cantidad:</label>
+                        <input type="number" min="0" value="0" class="prod-cantidad w-full p-3 bg-azul text-white rounded-xl font-black outline-none focus:bg-black transition-colors">
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card bg-white p-6 rounded-3xl shadow-xl border-t-4 border-amarillo">
+                <div class="h-52 bg-gray-50 rounded-2xl mb-4 flex items-center justify-center p-4">
+                    <img src="IMAGES/SUDADERA.png" class="max-h-full object-contain">
+                </div>
+                <h3 class="prod-nombre font-black uppercase text-azul text-xl italic mb-1">Sudadera Paseo</h3>
+                <p class="prod-precio text-gray-400 font-bold mb-4" data-valor="35">35,00 €</p>
+                <div class="space-y-3">
+                    <select class="prod-talla w-full p-3 bg-gray-100 border-none rounded-xl font-bold text-sm">
+                        <option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option>
+                    </select>
+                    <input type="number" min="0" value="0" class="prod-cantidad w-full p-3 bg-azul text-white rounded-xl font-black outline-none">
+                </div>
+            </div>
+
+            <div class="product-card bg-white p-6 rounded-3xl shadow-xl border-t-4 border-azul">
+                <div class="h-52 bg-gray-50 rounded-2xl mb-4 flex items-center justify-center p-4">
+                    <img src="IMAGES/PANTALON.png" class="max-h-full object-contain">
+                </div>
+                <h3 class="prod-nombre font-black uppercase text-azul text-xl italic mb-1">Pantalón Corto</h3>
+                <p class="prod-precio text-gray-400 font-bold mb-4" data-valor="25">25,00 €</p>
+                <div class="space-y-3">
+                    <select class="prod-talla w-full p-3 bg-gray-100 border-none rounded-xl font-bold text-sm">
+                        <option value="30">Talla 30</option><option value="32">Talla 32</option><option value="34">Talla 34</option>
+                    </select>
+                    <input type="number" min="0" value="0" class="prod-cantidad w-full p-3 bg-azul text-white rounded-xl font-black outline-none">
+                </div>
+            </div>
+
+            <div class="product-card bg-white p-6 rounded-3xl shadow-xl border-t-4 border-amarillo">
+                <div class="h-52 bg-gray-50 rounded-2xl mb-4 flex items-center justify-center p-4">
+                    <img src="IMAGES/CAMISETA_ENTRENO.png" class="max-h-full object-contain">
+                </div>
+                <h3 class="prod-nombre font-black uppercase text-azul text-xl italic mb-1">Camiseta Entreno</h3>
+                <p class="prod-precio text-gray-400 font-bold mb-4" data-valor="20">20,00 €</p>
+                <div class="space-y-3">
+                    <select class="prod-talla w-full p-3 bg-gray-100 border-none rounded-xl font-bold text-sm">
+                        <option value="M6">M6 (Niño)</option><option value="M10">M10</option><option value="S">S</option><option value="M">M</option>
+                    </select>
+                    <input type="number" min="0" value="0" class="prod-cantidad w-full p-3 bg-azul text-white rounded-xl font-black outline-none">
+                </div>
+            </div>
+
+            <div class="product-card bg-white p-6 rounded-3xl shadow-xl border-t-4 border-azul">
+                <div class="h-52 bg-gray-50 rounded-2xl mb-4 flex items-center justify-center p-4">
+                    <img src="IMAGES/MEDIAS.png" class="max-h-full object-contain">
+                </div>
+                <h3 class="prod-nombre font-black uppercase text-azul text-xl italic mb-1">Medias Oficiales</h3>
+                <p class="prod-precio text-gray-400 font-bold mb-4" data-valor="12">12,00 €</p>
+                <div class="space-y-3">
+                    <select class="prod-talla w-full p-3 bg-gray-100 border-none rounded-xl font-bold text-sm">
+                        <option value="Infantil">32-35</option><option value="Junior">36-40</option><option value="Senior">41-45</option>
+                    </select>
+                    <input type="number" min="0" value="0" class="prod-cantidad w-full p-3 bg-azul text-white rounded-xl font-black outline-none">
+                </div>
+            </div>
+
+            <div class="product-card bg-white p-6 rounded-3xl shadow-xl border-t-4 border-amarillo">
+                <div class="h-52 bg-gray-50 rounded-2xl mb-4 flex items-center justify-center p-4">
+                    <img src="IMAGES/POLO.png" class="max-h-full object-contain">
+                </div>
+                <h3 class="prod-nombre font-black uppercase text-azul text-xl italic mb-1">Polo Barbarian</h3>
+                <p class="prod-precio text-gray-400 font-bold mb-4" data-valor="30">30,00 €</p>
+                <div class="space-y-3">
+                    <select class="prod-talla w-full p-3 bg-gray-100 border-none rounded-xl font-bold text-sm">
+                        <option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option>
+                    </select>
+                    <input type="number" min="0" value="0" class="prod-cantidad w-full p-3 bg-azul text-white rounded-xl font-black outline-none">
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-20 max-w-3xl mx-auto bg-white rounded-[40px] shadow-2xl border border-gray-100 overflow-hidden animate-fade-in">
+            <div class="bg-azul p-8 text-center text-white">
+                <h3 class="text-2xl font-black uppercase italic tracking-tighter">Resumen del Pedido</h3>
+            </div>
+
+            <div class="p-10">
+                <div id="resumenCompra" class="space-y-2 mb-8 bg-gray-50 p-6 rounded-2xl border-2 border-dashed border-gray-200">
+                    <p class="text-gray-400 italic text-center py-2">Sube la cantidad de algún producto para empezar</p>
+                </div>
+
+                <div class="flex justify-between items-center mb-10 px-4">
+                    <span class="text-xl font-black uppercase text-azul">Total a pagar:</span>
+                    <span id="totalVenta" class="text-4xl font-black text-azul">0,00 €</span>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <input type="text" id="nombreCliente" placeholder="Tu nombre completo" class="p-4 bg-gray-50 border-2 border-gray-100 rounded-2xl outline-none focus:border-azul font-bold transition-all">
+                    <input type="tel" id="telCliente" placeholder="Tu teléfono móvil" class="p-4 bg-gray-50 border-2 border-gray-100 rounded-2xl outline-none focus:border-azul font-bold transition-all">
+                </div>
+
+                <button onclick="enviarPedidoTienda()" class="w-full bg-azul text-white py-6 rounded-2xl font-black uppercase text-xl hover:bg-amarillo hover:text-azul transition-all shadow-xl flex items-center justify-center group">
+                    RESERVAR Y PAGAR
+                    <i class="fas fa-shopping-cart ml-3 group-hover:rotate-12 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script_tienda.js"></script>
+</body>
+</html>

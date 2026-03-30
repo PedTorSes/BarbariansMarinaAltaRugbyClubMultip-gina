@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripción - Barbarians RC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = { theme: { extend: { colors: { azul: '#003366', amarillo: '#FFD700' }, animation: { 'fade-in': 'fadeIn 0.5s ease-out forwards' } } } }
+    </script>
+    <style>
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        /* Efecto de elevación al escribir */
+        input:focus { transform: translateY(-1px); }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <nav class="bg-azul text-white sticky top-0 z-50 shadow-lg h-20">
+        <div class="container mx-auto px-6 py-2 h-full flex justify-between items-center relative">
+            <a href="index.html" class="flex items-center group">
+                <div class="absolute top w-[120px] h-[120px] flex items-center justify-center overflow-hidden transition-transform group-hover:scale-110">
+                    <img src="IMAGES/LOGO_BARBARIANS.png" alt="Logo BRC" class="max-w-full max-h-full object-contain">
+                </div>
+                <span class="text-xl font-black tracking-tighter ml-24 uppercase italic">
+                    Barbarians <span class="text-amarillo">RC</span>
+                </span>
+            </a>
+            <div class="hidden md:flex space-x-8 font-bold uppercase text-sm">
+                <a href="index.html" class="hover:text-amarillo transition-colors">Inicio</a>
+                <a href="inscripcion.html" class="text-amarillo border-b-2 border-amarillo">Inscripción</a>
+                <a href="tienda.html" class="hover:text-amarillo transition-colors">Tienda</a>
+                <a href="index.html#contacto" class="hover:text-amarillo transition-colors">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+<section id="inscripcion" class="py-16">
+    <div class="container mx-auto px-6 max-w-4xl">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 border-t-8 border-azul">
+            
+            <form id="rugbyForm" class="space-y-8">
+                <h2 class="text-4xl font-black text-azul mb-10 italic text-center underline decoration-amarillo">FICHA DE INSCRIPCIÓN</h2>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block font-black mb-2 text-azul text-sm uppercase italic">Nombre *</label>
+                        <input type="text" name="nombre" required
+                            class="w-full p-4 bg-white border-2 border-azul rounded-2xl outline-none focus:border-amarillo focus:ring-4 focus:ring-amarillo/10 transition-all font-bold text-azul shadow-sm">
+                    </div>
+                    <div>
+                        <label class="block font-black mb-2 text-azul text-sm uppercase italic">Primer Apellido *</label>
+                        <input type="text" name="apellido1" required
+                            class="w-full p-4 bg-white border-2 border-azul rounded-2xl outline-none focus:border-amarillo focus:ring-4 focus:ring-amarillo/10 transition-all font-bold text-azul shadow-sm">
+                    </div>
+                    <div>
+                        <label class="block font-black mb-2 text-azul text-sm uppercase italic">Segundo Apellido</label>
+                        <input type="text" name="apellido2" 
+                            class="w-full p-4 bg-white border-2 border-azul rounded-2xl outline-none focus:border-amarillo focus:ring-4 focus:ring-amarillo/10 transition-all font-bold text-azul shadow-sm">
+                    </div>
+                    <div>
+                        <label class="block font-black mb-2 text-azul text-sm uppercase italic">Fecha de nacimiento *</label>
+                        <input type="date" name="fechaNacimiento" id="fechaNacimiento" required 
+                            class="w-full p-4 bg-white border-2 border-azul rounded-2xl outline-none focus:border-amarillo focus:ring-4 focus:ring-amarillo/10 transition-all font-bold text-azul shadow-sm">
+                    </div>
+                    <div>
+                        <label class="block font-black mb-2 text-azul text-sm uppercase italic">Dirección Completa *</label>
+                        <input type="text" name="direccion" required placeholder="Calle, Número, Piso, Ciudad"
+                            class="w-full p-4 bg-white border-2 border-azul rounded-2xl outline-none focus:border-amarillo focus:ring-4 focus:ring-amarillo/10 transition-all font-bold text-azul shadow-sm">
+                    </div>
+                    <div>
+                        <label class="block font-black mb-2 text-azul text-sm uppercase italic">Teléfono *</label>
+                        <input type="tel" name="telefono" required placeholder="+34 600 000 000"
+                            class="w-full p-4 bg-white border-2 border-azul rounded-2xl outline-none focus:border-amarillo focus:ring-4 focus:ring-amarillo/10 transition-all font-bold text-azul shadow-sm">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block font-black mb-2 text-azul text-sm uppercase italic">Email de contacto *</label>
+                        <input type="email" name="email" required placeholder="ejemplo@correo.com"
+                            class="w-full p-4 bg-white border-2 border-azul rounded-2xl outline-none focus:border-amarillo focus:ring-4 focus:ring-amarillo/10 transition-all font-bold text-azul shadow-sm">
+                    </div>
+                </div>
+
+                <div id="seccion-menores" class="hidden p-8 bg-yellow-50 rounded-[32px] border-2 border-dashed border-amarillo animate-fade-in">
+                    <div class="flex items-center mb-6 text-azul">
+                        <i class="fas fa-shield-alt text-2xl mr-3"></i>
+                        <h3 class="font-black uppercase italic text-lg">Autorización para Menores</h3>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-xs font-black uppercase text-azul mb-2 ml-1 italic">Nombre del Tutor Legal *</label>
+                            <input type="text" id="nombreTutor" name="nombreTutor" placeholder="Nombre completo del responsable" 
+                                class="w-full p-4 bg-white border-2 border-azul rounded-2xl outline-none focus:border-amarillo transition-all font-bold text-azul shadow-sm">
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div id="dropZoneTutorA" class="bg-white p-4 rounded-2xl border-2 border-azul border-dashed hover:bg-blue-50 cursor-pointer transition-all text-center">
+                                <label class="block text-[10px] font-black uppercase text-azul mb-2">DNI Tutor (Frontal)</label>
+                                <i class="fas fa-upload text-azul/40 mb-2"></i>
+                                <span class="block text-[9px] text-gray-400">Seleccionar archivo</span>
+                                <input type="file" id="fotoDniTutorA" name="fotoDniTutorA" class="hidden">
+                            </div>
+                            <div id="dropZoneTutorB" class="bg-white p-4 rounded-2xl border-2 border-azul border-dashed hover:bg-blue-50 cursor-pointer transition-all text-center">
+                                <label class="block text-[10px] font-black uppercase text-azul mb-2">DNI Tutor (Trasero)</label>
+                                <i class="fas fa-upload text-azul/40 mb-2"></i>
+                                <span class="block text-[9px] text-gray-400">Seleccionar archivo</span>
+                                <input type="file" id="fotoDniTutorB" name="fotoDniTUtorB" class="hidden">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <label class="block font-black text-azul uppercase text-sm italic">Fotos y Documentación del Jugador *</label>
+                    
+                    <div id="dropZoneFoto" class="h-28 border-2 border-dashed border-azul flex flex-col items-center justify-center rounded-2xl cursor-pointer hover:bg-blue-50 transition-all text-azul group">
+                        <i class="fas fa-camera text-2xl mb-1 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-[10px] font-black uppercase">Foto Perfil (Cara)</span>
+                        <input type="file" id="inputFoto" name="inputFoto" class="hidden" accept="image/*">
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div id="dropZoneDniJugadorA" class="h-28 border-2 border-dashed border-azul flex flex-col items-center justify-center rounded-2xl cursor-pointer hover:bg-blue-50 transition-all text-azul group">
+                            <i class="fas fa-id-card text-2xl mb-1 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-[10px] font-black uppercase">DNI Frontal Jugador</span>
+                            <input type="file" id="inputDniJugadorA" name="inputDniJugadorA" class="hidden" accept="image/*,application/pdf">
+                        </div>
+                        <div id="dropZoneDniJugadorB" class="h-28 border-2 border-dashed border-azul flex flex-col items-center justify-center rounded-2xl cursor-pointer hover:bg-blue-50 transition-all text-azul group">
+                            <i class="fas fa-id-card text-2xl mb-1 group-hover:scale-110 transition-transform"></i>
+                            <span class="text-[10px] font-black uppercase">DNI Trasero Jugador</span>
+                            <input type="file" id="inputDniJugadorB" name="inputDniJugadorB" class="hidden" accept="image/*,application/pdf">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 p-4 rounded-xl flex items-center border border-azul/10">
+                    <input type="checkbox" required id="privacidad" name="privacidad_ok" class="w-5 h-5 accent-azul mr-3"> 
+                    <label for="privacidad" class="text-[11px] font-medium text-azul/80 leading-tight italic">
+                        Acepto la Política de Protección de Datos y autorizo al club a gestionar la licencia federativa.
+                    </label>
+                </div>
+
+                <button type="submit" class="w-full bg-azul text-white py-5 rounded-2xl font-black text-xl hover:bg-black hover:scale-[1.02] transition-all shadow-xl tracking-tighter italic uppercase">
+                    ENVIAR INSCRIPCIÓN
+                </button>
+            </form>
+
+            <div id="resumenInscripcion" class="hidden space-y-6">
+                <div class="text-center">
+                    <i class="fas fa-check-circle text-6xl text-green-500 mb-4"></i>
+                    <h3 class="text-3xl font-black text-azul uppercase italic leading-none">¡Inscripción<br><span class="text-amarillo">Completada!</span></h3>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border-2 border-dashed border-azul/20 grid md:grid-cols-2 gap-4">
+                    <div class="p-4 bg-white rounded-xl shadow-sm">
+                        <span class="block text-[10px] font-black text-gray-400 uppercase">Categoría</span>
+                        <span id="res-categoria" class="text-azul font-black text-lg">-</span>
+                    </div>
+                    <div class="p-4 bg-amarillo rounded-xl shadow-sm">
+                        <span class="block text-[10px] font-black text-azul/60 uppercase">Importe Total</span>
+                        <span id="res-precio" class="text-azul font-black text-lg">-</span>
+                    </div>
+                </div>
+                <div class="bg-blue-600 p-6 rounded-2xl text-white shadow-lg text-center">
+                    <p class="text-[10px] uppercase font-black text-blue-200 mb-2 tracking-widest">Datos para transferencia bancaria</p>
+                    <p class="font-black text-lg">IBAN: ES38 3159 0080 6230 6904 2020</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    
+    <script src="script_formulario.js"></script>
+</body>
+</html>

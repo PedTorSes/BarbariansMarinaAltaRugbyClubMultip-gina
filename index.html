@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dénia Barbarians Rugby Club - Inicio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { azul: '#003366', amarillo: '#FFD700' },
+                    animation: { 'fade-in': 'fadeIn 1s ease-out forwards' }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-900">
+<nav class="bg-azul text-white sticky top-0 z-50 shadow-lg h-20">
+    <div class="container mx-auto px-6 py-2 h-full flex justify-between items-center relative">
+        
+        <a href="index.html" class="flex items-center group">
+            <div class="absolute top w-[120px] h-[120px] flex items-center justify-center overflow-hidden transition-transform group-hover:scale-110">
+                <img src="IMAGES/LOGO_BARBARIANS.png" alt="Logo BRC" class="max-w-full max-h-full object-contain">
+            </div>
+            <span class="text-xl font-black tracking-tighter ml-24 uppercase italic">
+                Barbarians <span class="text-amarillo">RC</span>
+            </span>
+        </a>
+
+        <div class="hidden md:flex space-x-8 font-bold uppercase text-sm">
+            <a href="index.html" class="hover:text-amarillo transition-colors">Inicio</a>
+            <a href="inscripcion.html" class="hover:text-amarillo transition-colors">Inscripción</a>
+            <a href="tienda.html" class="hover:text-amarillo transition-colors">Tienda</a>
+            <a href="index.html#contacto" class="hover:text-amarillo transition-colors">Contacto</a>
+        </div>
+
+        <div class="md:hidden text-2xl">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+    <header id="inicio" class="relative min-h-[95vh] flex flex-col justify-between text-center text-white pt-24 pb-12 overflow-hidden">
+        <div class="absolute inset-0 z-10">
+            <img src="IMAGES/FotoCabecera.png" alt="Dénia Barbarians" class="w-full h-full object-cover object-center">
+            <div class="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-black/90 via-black/50 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent z-10"></div>
+        </div>
+        <div class="relative z-20 px-6 max-w-7xl mx-auto animate-fade-in">
+            <div class="inline-block bg-white/10 backdrop-blur-sm border border-white/20 text-white px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest mb-6 italic">
+                Costa Blanca Rugby Marina Alta
+            </div>
+            <h1 class="text-5xl md:text-8xl font-black italic uppercase leading-none tracking-tighter" style="text-shadow: 0 4px 20px rgba(0,0,0,0.9);">
+                Más que un Club,<br> <span class="text-amarillo">Una Familia</span>
+            </h1>
+        </div>
+        <div class="relative z-20 px-6 animate-fade-in mt-auto">
+            <a href="inscripcion.html" class="bg-amarillo text-azul px-14 py-5 rounded-full font-black uppercase shadow-2xl hover:bg-white hover:text-azul hover:scale-105 transition-all inline-block text-lg md:text-xl transform hover:-translate-y-1">
+                ¡Inscríbete Ahora!
+            </a>
+        </div>
+    </header>
+
+    <section id="historia" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2 relative">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-amarillo/20 rounded-full z-0"></div>
+                    <img src="IMAGES/FotoHistoria.jpg" alt="Inicios Barbarians" class="relative z-10 rounded-2xl shadow-2xl w-full h-[400px] object-cover">
+                    <div class="absolute -bottom-6 -right-6 bg-azul text-white p-6 rounded-xl shadow-xl hidden md:block z-20">
+                        <p class="text-3xl font-black italic uppercase tracking-tighter">Est. 1991</p>
+                        <p class="text-xs uppercase opacity-70">Fundación del Club</p>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-azul text-sm font-bold uppercase tracking-[0.3em] mb-4">Nuestros Valores</h2>
+                    <h3 class="text-4xl md:text-5xl font-black italic uppercase text-gray-900 mb-6 leading-none">Forjando el Rugby en la <span class="text-azul">Marina Alta</span></h3>
+                    <div class="space-y-4 text-gray-600 text-lg leading-relaxed">
+                        <p>Todo empezó con un balón y un grupo de amigos apasionados. Lo que nació como un sueño en las playas de Dénia, se ha convertido hoy en los <strong>Barbarians Marina Alta</strong>.</p>
+                        <p>No solo enseñamos a jugar al rugby; construimos comunidad. Cada entrenamiento es una lección de respeto y compañerismo.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6 mt-10 border-t border-gray-100 pt-8">
+                        <div><p class="text-3xl font-black text-azul italic">+150</p><p class="text-sm text-gray-500 uppercase font-bold">Jugadores</p></div>
+                        <div><p class="text-3xl font-black text-azul italic">100%</p><p class="text-sm text-gray-500 uppercase font-bold">Compromiso</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="eventos" class="py-16 bg-white border-t border-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-black text-azul mb-10 italic text-center uppercase">
+                <span class="border-b-4 border-amarillo pb-2">Próximos Eventos</span>
+            </h2>
+            <div class="rounded-xl overflow-hidden shadow-2xl border-4 border-azul h-[600px]">
+                <iframe src="https://calendar.google.com/calendar/embed?src=deniarugbyclub1991%40gmail.com&ctz=Europe%2FMadrid" style="border: 0" width="100%" height="100%" frameborder="0" scrolling="no"></iframe>
+            </div>
+        </div>
+    </section>
+
+        <footer id="contacto" class="bg-black text-white py-12">
+    <div class="container mx-auto px-6 grid md:grid-cols-3 gap-12 items-start">
+        <div class="text-center md:text-left">
+            <h4 class="text-amarillo font-black text-xl mb-6 italic uppercase">Contacto</h4>
+            <div class="space-y-3 text-gray-400 font-medium">
+                <p>
+                    <a href="https://maps.google.com/?cid=12214911756283329945&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQ" target="_blank" class="hover:text-amarillo transition duration-300">
+                        <i class="fas fa-map-marker-alt text-amarillo mr-2"></i>CAMPO: Cami del Regatxo, 6, Denia
+                    </a>
+                </p>
+                <p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Calle+Xabia+7+Denia" target="_blank" class="hover:text-amarillo transition duration-300">
+                        <i class="fas fa-map-marker-alt text-amarillo mr-2"></i>SEDE SOCIAL: C / Xabia, 7, Denia
+                    </a>
+                </p>
+                <p>
+                    <a href="tel:+34611654014" class="hover:text-amarillo transition duration-300">
+                        <i class="fas fa-phone text-amarillo mr-2"></i> +34 611 654 014
+                    </a>
+                </p>
+                <p>
+                    <a href="mailto:deniarugbyclub1991@gmail.com" class="hover:text-amarillo transition duration-300">
+                        <i class="fas fa-envelope text-amarillo mr-2"></i> deniarugbyclub1991@gmail.com
+                    </a>
+                </p>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <h4 class="text-amarillo font-black text-xl mb-6 italic uppercase">Síguenos</h4>
+            <div class="flex justify-center space-x-8 text-4xl">
+                <a href="https://www.facebook.com/barbariansmarinaalta" class="hover:text-amarillo transition"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/barbariansmarinaalta/" class="hover:text-amarillo transition"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <div class="w-full">
+            <div class="rounded-xl overflow-hidden h-64 md:h-80 border-4 border-amarillo shadow-2xl">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3113.882196652494!2d0.0913012!3d38.8449821!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x129e02ca00dc17e3%3A0xa98415866402bd99!2sPolideportivo%20Municipal%20de%20Denia!5e0!3m2!1ses!2ses!4v1710000000000!5m2!1ses!2ses" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-12 pt-8 border-t border-gray-800 text-gray-500 text-xs italic">
+        © 2026 BARBARIANS MARINA ALTA - DENIA RUGBY CLUB
+    </div>
+</footer>
+
+    <script src="script_formulario.js"></script>
+</body>
+</html>
