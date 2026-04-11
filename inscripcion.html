@@ -145,26 +145,33 @@
                 </button>
             </form>
 
-            <div id="resumenInscripcion" class="hidden space-y-6">
-                <div class="text-center">
-                    <i class="fas fa-check-circle text-6xl text-green-500 mb-4"></i>
-                    <h3 class="text-3xl font-black text-azul uppercase italic leading-none">¡Inscripción<br><span class="text-amarillo">Completada!</span></h3>
-                </div>
-                <div class="bg-gray-50 p-6 rounded-2xl border-2 border-dashed border-azul/20 grid md:grid-cols-2 gap-4">
-                    <div class="p-4 bg-white rounded-xl shadow-sm">
-                        <span class="block text-[10px] font-black text-gray-400 uppercase">Categoría</span>
-                        <span id="res-categoria" class="text-azul font-black text-lg">-</span>
-                    </div>
-                    <div class="p-4 bg-amarillo rounded-xl shadow-sm">
-                        <span class="block text-[10px] font-black text-azul/60 uppercase">Importe Total</span>
-                        <span id="res-precio" class="text-azul font-black text-lg">-</span>
-                    </div>
-                </div>
-                <div class="bg-blue-600 p-6 rounded-2xl text-white shadow-lg text-center">
-                    <p class="text-[10px] uppercase font-black text-blue-200 mb-2 tracking-widest">Datos para transferencia bancaria</p>
-                    <p class="font-black text-lg">IBAN: ES38 3159 0080 6230 6904 2020</p>
-                </div>
-            </div>
+            <div id="resumenInscripcion" class="hidden max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-2xl mt-10">
+    <div class="text-center mb-8">
+        <h2 class="text-3xl font-black text-azul italic uppercase">¡Inscripción Recibida!</h2>
+        <p class="text-gray-600 mt-2">Revisa los datos de tu matrícula a continuación.</p>
+    </div>
+
+    <div class="bg-blue-50 border-l-4 border-azul p-4 mb-6 rounded-r-lg">
+        <div class="flex justify-between items-center mb-2">
+            <span class="font-bold text-gray-700 uppercase tracking-wide">Categoría Asignada:</span>
+            <span id="res-categoria" class="text-2xl font-black text-azul"></span>
+        </div>
+        <div class="flex justify-between items-center">
+            <span class="font-bold text-gray-700 uppercase tracking-wide">Cuota de Matrícula:</span>
+            <span id="res-precio" class="text-2xl font-black text-amarillo drop-shadow-md"></span>
+        </div>
+    </div>
+
+    <h3 class="font-bold text-azul uppercase border-b-2 border-amarillo pb-2 mb-4">Datos Personales</h3>
+    <div id="res-datos-lista" class="space-y-1 mb-8 text-sm">
+        </div>
+
+    <div class="text-center mt-8">
+        <button onclick="window.location.reload()" class="bg-azul text-white px-8 py-3 rounded-full font-bold uppercase hover:bg-blue-900 transition-colors">
+            Volver al inicio
+        </button>
+    </div>
+</div>
         </div>
     </div>
 </section>

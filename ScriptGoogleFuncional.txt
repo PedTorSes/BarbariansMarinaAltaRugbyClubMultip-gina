@@ -1,0 +1,69 @@
+/**
+ * Función principal que recibe los datos del formulario local
+ */
+function doPost(e) {
+  try {
+    // 1. Extraer datos del envío
+    const data = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheetByName("Inscripciones") || ss.getSheets()[0];
+    
+    // 2. Configuración de Drive
+    // REEMPLAZA el ID de abajo por el ID de tu carpeta principal de Drive
+    const folderPrincipalId = "1vGOMnAedCiBVohtUMPmH_hAzNzyfTIEB"; 
+    const folderPrincipal = DriveApp.getFolderById(folderPrincipalId);
+    
+    // Crear carpeta para el jugador: "APELLIDO Nombre - ID_UNICO"
+    const timestamp = new Date().getTime();
+    const nombreCarpeta = `${data.apellido1.toUpperCase()} ${data.nombre} - ${timestamp}`;
+    const carpetaJugador = folderPrincipal.createFolder(nombreCarpeta);
+    
+    // 3. Procesar los Archivos (DNI, Fotos, etc.)
+    let urlsArchivos = {}; // Usaremos un objeto para mapear qué archivo es cada URL
+    
+    if (data.archivos && data.archivos.length > 0) {
+      data.archivos.forEach(archivo => {
+        // Decodificar Base64
+        const bytes = Utilities.base64Decode(archivo.base64.split(',')[1]);
+        const blob = Utilities.newBlob(bytes, archivo.tipo, archivo.nombrePersonalizado);
+        
+        // Guardar en la carpeta del jugador
+        const archivoGuardado = carpetaJugador.createFile(blob);
+        
+        // Guardar la URL según su etiqueta (FOTO_PERFIL, DNI_JUGADOR_ANVERSO, etc.)
+        const etiqueta = archivo.nombrePersonalizado.split('_')[0] + "_" + archivo.nombrePersonalizado.split('_')[1];
+        urlsArchivos[etiqueta] = archivoGuardado.getUrl();
+      });
+    }
+
+    // 4. Registrar en la Hoja de Cálculo
+    // Ajusta el orden de las columnas según prefieras
+    sheet.appendRow([
+      new Date(),                // A: Marca temporal
+      data.nombre,               // B
+      data.apellido1,            // C
+      data.apellido2 || "",      // D
+      data.fechaNacimiento,      // E
+      data.direccion,            // F
+      data.telefono,             // G
+      data.email,                // H
+      data.nombreTutor || "N/A", // I: Solo si es menor
+      carpetaJugador.getUrl(),   // J: Enlace a la carpeta completa de Drive
+      urlsArchivos['FOTO_PERFIL'] || "",            // K
+      urlsArchivos['DNI_JUGADOR_ANVERSO'] || "",    // L
+      urlsArchivos['DNI_JUGADOR_REVERSO'] || "",    // M
+      urlsArchivos['DNI_TUTOR_ANVERSO'] || "",      // N (Si aplica)
+      urlsArchivos['DNI_TUTOR_REVERSO'] || ""       // O (Si aplica)
+    ]);
+
+    // 5. Respuesta de éxito
+    return ContentService.createTextOutput(JSON.stringify({ "result": "success", "folder": carpetaJugador.getUrl() }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (error) {
+    // Respuesta en caso de error
+    console.error("Error en registro: " + error.toString());
+    return ContentService.createTextOutput(JSON.stringify({ "result": "error", "error": error.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
