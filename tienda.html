@@ -19,6 +19,63 @@
     <style>
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         .animate-fade-in { opacity: 0; animation: fadeIn 0.8s ease-out forwards; }
+         * {-webkit-tap-highlight-color: transparent;}
+
+    /* 2. Estilizar el selector de talla para que sea consistente */
+    select.prod-talla {
+        -webkit-appearance: none; /* Quita el estilo por defecto de Chrome/Safari */
+        -moz-appearance: none;    /* Quita el estilo por defecto de Firefox */
+        appearance: none;         /* Quita el estilo por defecto estándar */
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23003366'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1.2em;
+        padding-right: 2.5rem; /* Espacio para la nueva flecha */
+        cursor: pointer;
+    }
+
+    /* 3. Limpiar el input de cantidad */
+    input::-webkit-outer-spin-button, 
+    input::-webkit-inner-spin-button { 
+        -webkit-appearance: none; 
+        margin: 0; 
+    }
+    input[type=number] {
+        -moz-appearance: textfield; /* Para Firefox */
+    }
+
+    /* ESTILO REDONDEADO PARA EL SELECTOR DE TALLAS */
+    select.prod-talla {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        
+        /* Redondeo extra para que parezca una cápsula como tus botones */
+        border-radius: 1rem; /* Equivalente a rounded-2xl */
+        border: 2px solid transparent; /* Evita saltos al poner el borde azul */
+        background-color: #f3f4f6; /* bg-gray-100 */
+        
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    /* Efecto al hacer clic o seleccionar */
+    select.prod-talla:focus {
+        background-color: #ffffff;
+        border-color: #003366; /* Azul Barbarians */
+        box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.1);
+        outline: none;
+    }
+
+    /* Personalización de las opciones (Nota: El soporte es limitado según el navegador) */
+    select.prod-talla option {
+        background-color: #ffffff;
+        color: #003366;
+        font-family: sans-serif;
+        font-weight: bold;
+        padding: 10px;
+    }
+
     </style>
 </head>
 <body class="bg-gray-50 font-sans text-gray-900">
@@ -50,118 +107,79 @@
     <section class="py-16 container mx-auto px-6">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             
-            <div class="product-card bg-white p-6 rounded-3xl shadow-xl border-t-4 border-azul">
+            <div class="flex flex-col h-full bg-white p-6 rounded-3xl shadow-xl border-t-4 border-azul transition-transform hover:-translate-y-1">
                 <div class="h-52 bg-gray-50 rounded-2xl mb-4 flex items-center justify-center p-4">
-                    <img src="IMAGES/CAMISETA_JUEGO.png" class="max-h-full object-contain">
+                    <img src="IMAGES/CAMISETA_JUEGO.png" class="max-h-full object-contain" alt="Camiseta">
                 </div>
-                <h3 class="prod-nombre font-black uppercase text-azul text-xl italic mb-1">Camiseta de Juego</h3>
-                <p class="prod-precio text-gray-400 font-bold mb-4" data-valor="45">45,00 €</p>
-                
-                <div class="space-y-3">
-                    <div>
-                        <label class="text-[10px] font-black uppercase text-gray-400 ml-1">Talla:</label>
+                <div class="flex flex-col flex-grow">
+                    <h3 class="prod-nombre font-black uppercase text-azul text-xl italic mb-1">Camiseta de Juego</h3>
+                    <p class="prod-precio text-gray-400 font-bold mb-4" data-valor="45">45,00 €</p>
+                    
+                    <div class="mt-auto space-y-3">
+                        <div>
+                            <label class="text-[10px] font-black uppercase text-gray-400 ml-1">Talla:</label>
+                            <select class="prod-talla w-full p-3 bg-gray-100 border-none rounded-xl font-bold text-sm outline-none focus:ring-2 focus:ring-azul">
+                                <option value="S">S (Adulto)</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-black uppercase text-gray-400 ml-1">Cantidad:</label>
+                            <input type="number" min="0" value="0" class="prod-cantidad w-full p-3 bg-azul text-white rounded-xl font-black outline-none focus:bg-black transition-colors text-center">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col h-full bg-white p-6 rounded-3xl shadow-xl border-t-4 border-amarillo transition-transform hover:-translate-y-1">
+                <div class="h-52 bg-gray-50 rounded-2xl mb-4 flex items-center justify-center p-4">
+                    <img src="IMAGES/SUDADERA.png" class="max-h-full object-contain" alt="Sudadera">
+                </div>
+                <div class="flex flex-col flex-grow">
+                    <h3 class="prod-nombre font-black uppercase text-azul text-xl italic mb-1">Sudadera Paseo</h3>
+                    <p class="prod-precio text-gray-400 font-bold mb-4" data-valor="35">35,00 €</p>
+                    <div class="mt-auto space-y-3">
                         <select class="prod-talla w-full p-3 bg-gray-100 border-none rounded-xl font-bold text-sm outline-none focus:ring-2 focus:ring-azul">
-                            <option value="S">S (Adulto)</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option>
+                            <option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option>
                         </select>
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-black uppercase text-gray-400 ml-1">Cantidad:</label>
-                        <input type="number" min="0" value="0" class="prod-cantidad w-full p-3 bg-azul text-white rounded-xl font-black outline-none focus:bg-black transition-colors">
+                        <input type="number" min="0" value="0" class="prod-cantidad w-full p-3 bg-azul text-white rounded-xl font-black outline-none focus:bg-black transition-colors text-center">
                     </div>
                 </div>
             </div>
 
-            <div class="product-card bg-white p-6 rounded-3xl shadow-xl border-t-4 border-amarillo">
+            <div class="flex flex-col h-full bg-white p-6 rounded-3xl shadow-xl border-t-4 border-azul transition-transform hover:-translate-y-1">
                 <div class="h-52 bg-gray-50 rounded-2xl mb-4 flex items-center justify-center p-4">
-                    <img src="IMAGES/SUDADERA.png" class="max-h-full object-contain">
+                    <img src="IMAGES/PANTALON.png" class="max-h-full object-contain" alt="Pantalon">
                 </div>
-                <h3 class="prod-nombre font-black uppercase text-azul text-xl italic mb-1">Sudadera Paseo</h3>
-                <p class="prod-precio text-gray-400 font-bold mb-4" data-valor="35">35,00 €</p>
-                <div class="space-y-3">
-                    <select class="prod-talla w-full p-3 bg-gray-100 border-none rounded-xl font-bold text-sm">
-                        <option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option>
-                    </select>
-                    <input type="number" min="0" value="0" class="prod-cantidad w-full p-3 bg-azul text-white rounded-xl font-black outline-none">
+                <div class="flex flex-col flex-grow">
+                    <h3 class="prod-nombre font-black uppercase text-azul text-xl italic mb-1">Pantalón Corto</h3>
+                    <p class="prod-precio text-gray-400 font-bold mb-4" data-valor="25">25,00 €</p>
+                    <div class="mt-auto space-y-3">
+                        <select class="prod-talla w-full p-3 bg-gray-100 border-none rounded-xl font-bold text-sm outline-none focus:ring-2 focus:ring-azul">
+                            <option value="30">Talla 30</option><option value="32">Talla 32</option><option value="34">Talla 34</option>
+                        </select>
+                        <input type="number" min="0" value="0" class="prod-cantidad w-full p-3 bg-azul text-white rounded-xl font-black outline-none focus:bg-black transition-colors text-center">
+                    </div>
                 </div>
             </div>
 
-            <div class="product-card bg-white p-6 rounded-3xl shadow-xl border-t-4 border-azul">
-                <div class="h-52 bg-gray-50 rounded-2xl mb-4 flex items-center justify-center p-4">
-                    <img src="IMAGES/PANTALON.png" class="max-h-full object-contain">
-                </div>
-                <h3 class="prod-nombre font-black uppercase text-azul text-xl italic mb-1">Pantalón Corto</h3>
-                <p class="prod-precio text-gray-400 font-bold mb-4" data-valor="25">25,00 €</p>
-                <div class="space-y-3">
-                    <select class="prod-talla w-full p-3 bg-gray-100 border-none rounded-xl font-bold text-sm">
-                        <option value="30">Talla 30</option><option value="32">Talla 32</option><option value="34">Talla 34</option>
-                    </select>
-                    <input type="number" min="0" value="0" class="prod-cantidad w-full p-3 bg-azul text-white rounded-xl font-black outline-none">
-                </div>
             </div>
-
-            <div class="product-card bg-white p-6 rounded-3xl shadow-xl border-t-4 border-amarillo">
-                <div class="h-52 bg-gray-50 rounded-2xl mb-4 flex items-center justify-center p-4">
-                    <img src="IMAGES/CAMISETA_ENTRENO.png" class="max-h-full object-contain">
-                </div>
-                <h3 class="prod-nombre font-black uppercase text-azul text-xl italic mb-1">Camiseta Entreno</h3>
-                <p class="prod-precio text-gray-400 font-bold mb-4" data-valor="20">20,00 €</p>
-                <div class="space-y-3">
-                    <select class="prod-talla w-full p-3 bg-gray-100 border-none rounded-xl font-bold text-sm">
-                        <option value="M6">M6 (Niño)</option><option value="M10">M10</option><option value="S">S</option><option value="M">M</option>
-                    </select>
-                    <input type="number" min="0" value="0" class="prod-cantidad w-full p-3 bg-azul text-white rounded-xl font-black outline-none">
-                </div>
-            </div>
-
-            <div class="product-card bg-white p-6 rounded-3xl shadow-xl border-t-4 border-azul">
-                <div class="h-52 bg-gray-50 rounded-2xl mb-4 flex items-center justify-center p-4">
-                    <img src="IMAGES/MEDIAS.png" class="max-h-full object-contain">
-                </div>
-                <h3 class="prod-nombre font-black uppercase text-azul text-xl italic mb-1">Medias Oficiales</h3>
-                <p class="prod-precio text-gray-400 font-bold mb-4" data-valor="12">12,00 €</p>
-                <div class="space-y-3">
-                    <select class="prod-talla w-full p-3 bg-gray-100 border-none rounded-xl font-bold text-sm">
-                        <option value="Infantil">32-35</option><option value="Junior">36-40</option><option value="Senior">41-45</option>
-                    </select>
-                    <input type="number" min="0" value="0" class="prod-cantidad w-full p-3 bg-azul text-white rounded-xl font-black outline-none">
-                </div>
-            </div>
-
-            <div class="product-card bg-white p-6 rounded-3xl shadow-xl border-t-4 border-amarillo">
-                <div class="h-52 bg-gray-50 rounded-2xl mb-4 flex items-center justify-center p-4">
-                    <img src="IMAGES/POLO.png" class="max-h-full object-contain">
-                </div>
-                <h3 class="prod-nombre font-black uppercase text-azul text-xl italic mb-1">Polo Barbarian</h3>
-                <p class="prod-precio text-gray-400 font-bold mb-4" data-valor="30">30,00 €</p>
-                <div class="space-y-3">
-                    <select class="prod-talla w-full p-3 bg-gray-100 border-none rounded-xl font-bold text-sm">
-                        <option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option>
-                    </select>
-                    <input type="number" min="0" value="0" class="prod-cantidad w-full p-3 bg-azul text-white rounded-xl font-black outline-none">
-                </div>
-            </div>
-        </div>
 
         <div class="mt-20 max-w-3xl mx-auto bg-white rounded-[40px] shadow-2xl border border-gray-100 overflow-hidden animate-fade-in">
             <div class="bg-azul p-8 text-center text-white">
                 <h3 class="text-2xl font-black uppercase italic tracking-tighter">Resumen del Pedido</h3>
             </div>
-
             <div class="p-10">
                 <div id="resumenCompra" class="space-y-2 mb-8 bg-gray-50 p-6 rounded-2xl border-2 border-dashed border-gray-200">
                     <p class="text-gray-400 italic text-center py-2">Sube la cantidad de algún producto para empezar</p>
                 </div>
-
                 <div class="flex justify-between items-center mb-10 px-4">
                     <span class="text-xl font-black uppercase text-azul">Total a pagar:</span>
                     <span id="totalVenta" class="text-4xl font-black text-azul">0,00 €</span>
                 </div>
-
                 <div class="grid md:grid-cols-2 gap-6 mb-8">
                     <input type="text" id="nombreCliente" placeholder="Tu nombre completo" class="p-4 bg-gray-50 border-2 border-gray-100 rounded-2xl outline-none focus:border-azul font-bold transition-all">
                     <input type="tel" id="telCliente" placeholder="Tu teléfono móvil" class="p-4 bg-gray-50 border-2 border-gray-100 rounded-2xl outline-none focus:border-azul font-bold transition-all">
                 </div>
-
                 <button onclick="enviarPedidoTienda()" class="w-full bg-azul text-white py-6 rounded-2xl font-black uppercase text-xl hover:bg-amarillo hover:text-azul transition-all shadow-xl flex items-center justify-center group">
                     RESERVAR Y PAGAR
                     <i class="fas fa-shopping-cart ml-3 group-hover:rotate-12 transition-transform"></i>
